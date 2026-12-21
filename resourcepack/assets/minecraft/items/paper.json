@@ -1,0 +1,62 @@
+{
+  "model": {
+    "type": "minecraft:range_dispatch",
+    "property": "minecraft:custom_model_data",
+    "index": 0,
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "minecraft:item/paper"
+    },
+    "entries": [
+      {
+        "threshold": 4001,
+        "model": {
+          "type": "minecraft:model",
+          "model": "firestar:item/snowflake"
+        }
+      },
+      {
+        "threshold": 4101,
+        "model": {
+          "type": "minecraft:model",
+          "model": "firestar:item/present_1"
+        }
+      },
+      {
+        "threshold": 4102,
+        "model": {
+          "type": "minecraft:model",
+          "model": "firestar:item/present_2"
+        }
+      },
+      {
+        "threshold": 4103,
+        "model": {
+          "type": "minecraft:model",
+          "model": "firestar:item/present_3"
+        }
+      },
+      {
+        "threshold": 4111,
+        "model": {
+          "type": "minecraft:model",
+          "model": "firestar:item/present_1_open"
+        }
+      },
+      {
+        "threshold": 4112,
+        "model": {
+          "type": "minecraft:model",
+          "model": "firestar:item/present_2_open"
+        }
+      },
+      {
+        "threshold": 4113,
+        "model": {
+          "type": "minecraft:model",
+          "model": "firestar:item/present_3_open"
+        }
+      }
+    ]
+  }
+}

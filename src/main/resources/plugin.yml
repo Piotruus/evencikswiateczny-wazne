@@ -1,0 +1,29 @@
+name: FirestarSniezynki
+version: 1.0.0
+main: pl.firestar.sniezynki.FirestarSniezynki
+api-version: '1.21'
+authors: [FIRESTAR]
+description: Swiateczny event - sniezynki, prezenty, Pomocnik Grincha i Elf
+softdepend: [PlaceholderAPI]
+
+commands:
+  sniezki:
+    description: Sniezynki - saldo, sklep, ranking
+    aliases: [sniezynki, snow, pierniki, piernik]
+  sniezkiadmin:
+    description: Panel administracyjny sniezynek
+    aliases: [sa, sniezkiadm]
+  grinch:
+    description: Otwiera sklep Pomocnika Grincha (do NPC)
+    aliases: [pomocnikgrincha, sklepsniezek]
+  elf:
+    description: Otwiera menu Elfa - ulepszanie prezentow (do NPC)
+    aliases: [ulepszprezenty]
+  ulepszenia:
+    description: Ulepszenia eventu za pierniki
+    aliases: [upgrades]
+
+permissions:
+  firestar.sniezki.admin:
+    description: Dostep do panelu administracyjnego
+    default: op

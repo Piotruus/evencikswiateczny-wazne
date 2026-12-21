@@ -1,0 +1,181 @@
+# ============================================================
+#  FirestarSniezynki - EVENT (pierniki, mobki, skrzynie, ulepszenia)
+#  Ten plik jest osobny od config.yml. Po zmianach: /sa reload
+#  Teksty: &a, &#RRGGBB oraz MiniMessage (<gradient:#ff0000:#00ff00>).
+# ============================================================
+
+event:
+  # swiat eventu (multiverse) - ulepszenia dzialaja tylko tutaj
+  world: eventswiateczny
+  # domyslny stan eventu (komendy /sa event start|stop zmieniaja to w runtime.yml)
+  active: true
+
+currency:
+  # model piernika z paczki wbudowanej w plugin
+  item-model: "firestarevent:piernik"
+
+# Rangi (LuckPerms) z mnoznikiem dropu pierników. Wybierany jest najwiekszy pasujacy.
+# permission: dla grupy LuckPerms uzyj "group.<nazwa>"
+ranks:
+  - { permission: "group.santa", multiplier: 3, label: "SANTA x3" }
+
+# ------------------------------------------------------------
+#  Paczka z modelami (piernik, skrzynie, mobki) wbudowana w plugin.
+#  SELFHOST - plugin sam udostepnia paczke przez wbudowany serwer HTTP
+#             (host = publiczny adres serwera, port musi byc otwarty!)
+#  URL      - paczka hostowana gdzies indziej (podaj url + sha1)
+#  OFF      - nie wysyla paczki (np. jesli wgrasz ja na stale do swojej)
+#  Paczka jest DODAWANA obok innych paczek gracza (addResourcePack).
+# ------------------------------------------------------------
+resourcepack:
+  mode: SELFHOST
+  host: "TWOJ.ADRES.IP.LUB.DOMENA"
+  port: 8123
+  url: ""
+  sha1: ""
+  # JOIN = po wejsciu na serwer, EVENT_WORLD = po wejsciu na swiat eventu
+  send-on: JOIN
+  force: false
+  prompt: "&bPaczka eventu świątecznego FIRESTAR"
+
+# ------------------------------------------------------------
+#  Ulepszenia za pierniki (dzialaja tylko na swiecie eventu)
+#  koszt kolejnego poziomu = base-cost * cost-multiplier ^ aktualny_poziom
+#  speed:       poziom = Speed (I-V)
+#  mob-drop:    +per-level (0.15 = +15%) pierników z mobków na poziom
+#  mine-chance: +per-level szansy na pierniki z kopania na poziom
+# ------------------------------------------------------------
+upgrades:
+  speed:
+    name: "&b&lSzybkość"
+    icon: FEATHER
+    max-level: 5
+    base-cost: 150
+    cost-multiplier: 1.8
+    per-level: 1
+    description:
+      - "&7Daje efekt szybkości na świecie eventu."
+  mob-drop:
+    name: "&6&lDrop pierników z mobków"
+    icon: GOLD_NUGGET
+    max-level: 10
+    base-cost: 100
+    cost-multiplier: 1.5
+    per-level: 0.15
+    description:
+      - "&7Więcej pierników za zabijanie mobków."
+  mine-chance:
+    name: "&a&lSzansa z kopania"
+    icon: IRON_PICKAXE
+    max-level: 10
+    base-cost: 120
+    cost-multiplier: 1.5
+    per-level: 0.10
+    description:
+      - "&7Większa szansa na piernika z kamienia."
+
+# ------------------------------------------------------------
+#  Mobki eventowe (modele z wbudowanej paczki)
+#  base: wirtualna "skorupa" z hitboxem (VILLAGER / COW / SNOW_GOLEM ...)
+#  hitbox-scale: skala hitboxa, model-scale: skala modelu
+#  drop-min/max: ile pierników wypada, respawn: sekundy miedzy odrodzeniami
+#  Punkty odradzania ustawiasz komendami: /sa mob point add <typ> <max> [respawn]
+# ------------------------------------------------------------
+mobs:
+  name-format: "%name% &8| &c♥ %hp%&7/&c%max%"
+  types:
+    elf:
+      name: "&a&lPomocnik Mikołaja"
+      base: VILLAGER
+      hp: 75
+      hitbox-scale: 0.8
+      model-scale: 0.75
+      item-model: "firestarevent:mob_elf"
+      drop-min: 3
+      drop-max: 8
+      respawn: 20
+    reindeer:
+      name: "&6&lRenifer"
+      base: COW
+      hp: 150
+      hitbox-scale: 1.0
+      model-scale: 1.0
+      item-model: "firestarevent:mob_reindeer"
+      drop-min: 6
+      drop-max: 14
+      respawn: 30
+    snowman:
+      name: "&f&lBałwanek"
+      base: SNOW_GOLEM
+      hp: 100
+      hitbox-scale: 1.0
+      model-scale: 1.0
+      item-model: "firestarevent:mob_snowman"
+      drop-min: 4
+      drop-max: 10
+      respawn: 25
+
+# ------------------------------------------------------------
+#  Skrzynie. Drop edytujesz w grze: /sa skrzynia drop <slodycze|mikolaj>
+#  (nagrody to pelne itemy z reki, takze z stormitemy)
+#  price: ile pierników kosztuje wymiana u Elfa
+#  requires: ile innych skrzyn trzeba oddac (id: ilosc)
+#  scale: wielkosc skrzyni postawionej do podgladu
+# ------------------------------------------------------------
+chests:
+  preview-chances: true
+  slodycze:
+    name: "<gradient:#FF8AD8:#FF4FB0>Skrzynka Słodyczy</gradient>"
+    item-model: "firestarevent:chest_candy"
+    material: PAPER
+    price: 200
+    requires: {}
+    scale: 1.4
+    lore:
+      - ""
+      - "&7Cukierkowa skrzynia pełna słodkich nagród!"
+      - ""
+      - "&e➤ &7Postaw na ziemi, aby otworzyć"
+    hologram:
+      - "&d&lSKRZYNKA SŁODYCZY"
+      - "&7ABY SPRAWDZIĆ DROP, KLIKNIJ"
+      - "&7Wymienisz ją u &aElfa"
+  mikolaj:
+    name: "<gradient:#FF3B3B:#FFD060>Skrzynia Mikołaja</gradient>"
+    item-model: "firestarevent:chest_santa"
+    material: PAPER
+    price: 0
+    requires:
+      slodycze: 4
+    scale: 1.4
+    lore:
+      - ""
+      - "&7Skrzynia samego Mikołaja z najcenniejszymi nagrodami!"
+      - ""
+      - "&e➤ &7Postaw na ziemi, aby otworzyć"
+    hologram:
+      - "&c&lSKRZYNIA MIKOŁAJA"
+      - "&7ABY SPRAWDZIĆ DROP, KLIKNIJ"
+      - "&7Wymienisz ją u &aElfa"
+
+gui:
+  upgrades-title: "&#7DE8FFᴜʟᴇᴘꜱᴢᴇɴɪᴀ"
+  exchange-title: "&#9CFF9Cᴡʏᴍɪᴀɴᴀ ᴜ ᴇʟꜰᴀ ᴘɪᴇʀɴɪᴄᴢᴋᴀ"
+  preview-title: "&#FF9A7Aᴅʀᴏᴘ - %chest%"
+
+messages:
+  event-start: "&b&l❄ &fEVENT ŚWIĄTECZNY &a&lRUSZYŁ&f! Zbijaj mobki i kop kamień, aby zdobywać pierniki!"
+  event-stop: "&b&l❄ &fEVENT ŚWIĄTECZNY &c&lZAKOŃCZONY&f. Dziękujemy za grę!"
+  event-status: "Event: %state% &7| świat: &f%world% &7| mobków: &f%mobs%"
+  event-off: "&cEvent jest teraz wyłączony."
+  mob-drop: "&6+%amount% &7pierników &8(%mob%&8)%extra%"
+  mob-extra-turbo: " &d(TURBO x%mult%)"
+  upgrade-bought: "Ulepszono &f%name% &7na poziom &f%level%&7 za &b%price% pierników&7."
+  upgrade-max: "&cTo ulepszenie ma już maksymalny poziom."
+  chest-exchanged: "Wymieniono &f%amount%x %chest%&7."
+  chest-not-enough: "&cNie masz wystarczająco pierników lub wymaganych skrzyń."
+  chest-empty: "&cTa skrzynia nie ma jeszcze ustawionego dropu (admin: /sa skrzynia drop)."
+  chest-reward: "Ze skrzyni %chest% &7wylosowałeś: %reward%&7!"
+  chest-broadcast: "&f%player% &7otworzył %chest% &7i wylosował: %reward%&7!"
+  chest-reveal-title: "<gradient:#FFD060:#FF8AD8><bold>Wylosowano!</bold></gradient>"
+  pack-sent: "&7Wysłano paczkę eventu do &f%player%&7."

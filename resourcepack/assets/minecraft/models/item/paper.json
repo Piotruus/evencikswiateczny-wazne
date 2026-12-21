@@ -1,0 +1,50 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "minecraft:item/paper"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "custom_model_data": 4001
+      },
+      "model": "firestar:item/snowflake"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 4101
+      },
+      "model": "firestar:item/present_1"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 4102
+      },
+      "model": "firestar:item/present_2"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 4103
+      },
+      "model": "firestar:item/present_3"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 4111
+      },
+      "model": "firestar:item/present_1_open"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 4112
+      },
+      "model": "firestar:item/present_2_open"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 4113
+      },
+      "model": "firestar:item/present_3_open"
+    }
+  ]
+}

@@ -1,0 +1,246 @@
+# ============================================================
+#  FirestarSniezynki - konfiguracja
+#  Teksty: kolory &a, hex &#RRGGBB oraz MiniMessage, np.
+#  <gradient:#55FFFF:#FFFFFF>tekst</gradient>
+#  Po zmianach: /sa reload
+# ============================================================
+
+# Wyglad sniezynki (ikona w GUI). Model musi byc w resource packu.
+snowflake:
+  material: PAPER
+  model: 4001
+  name: "<gradient:#E8A860:#C4722B><bold>Piernik</bold></gradient>"
+
+mining:
+  enabled: true
+  # szansa na sniezynke z jednego bloku (w procentach, np. 4.0 = 4%)
+  chance: 1.0
+  min: 1
+  max: 4
+  # blokowanie farmienia: kamien postawiony przez gracza nie daje sniezynek
+  anti-place-abuse: true
+  # puste = wszystkie swiaty
+  worlds: []
+  # "Zlota sniezynka" - rzadki mnoznik
+  golden-chance: 1.0
+  golden-multiplier: 5
+  # bonus co X wykopanych blokow kamienia (0 = wylaczone)
+  milestone:
+    every: 500
+    bonus: 25
+  blocks:
+    - STONE
+    - COBBLESTONE
+    - MOSSY_COBBLESTONE
+    - GRANITE
+    - DIORITE
+    - ANDESITE
+    - TUFF
+    - CALCITE
+    - DEEPSLATE
+    - COBBLED_DEEPSLATE
+    - BLACKSTONE
+    - BASALT
+    - SMOOTH_BASALT
+    - DRIPSTONE_BLOCK
+
+turbo:
+  max-multiplier: 4
+  default-time: 30m
+
+elf:
+  # ile prezentow nizszego poziomu potrzeba na 1 prezent wyzszego
+  cost: 2
+
+# ------------------------------------------------------------
+#  Prezenty (skrzynki) - 3 poziomy od najslabszego do najsilniejszego.
+#  Klucz = poziom (1, 2, 3)
+#  model / model-open = custom model data z resource packa
+#  rewards:
+#    type SNOWFLAKES: min, max
+#    type ITEM:       material, amount, name (opcjonalnie)
+#    type COMMAND:    command (konsola, %player%), name
+#    weight = waga losowania (moze byc z przecinkiem, np. 1.9)
+#    broadcast: true = ogloszenie na czacie
+#  Dropy mozna tez edytowac w grze: /sa drop <poziom>
+#  (zmiany z gry zapisuja sie w drops.yml i maja pierwszenstwo)
+# ------------------------------------------------------------
+presents:
+  1:
+    name: "<gradient:#8CFF8C:#2ECC40>Świąteczny Prezent</gradient>"
+    price: 300
+    material: PAPER
+    model: 4101
+    model-open: 4111
+    lore:
+      - ""
+      - "&7Mały świąteczny upominek!"
+      - "&7Odkryj co skrywa w środku!"
+      - ""
+      - "&e➤ &7Postaw na ziemi, aby otworzyć"
+    rewards:
+      - { type: COMMAND, command: "stormitemy giveItem anarchicznaklata %player%", name: "&#00FF45Prezent na Święta", weight: 12 }
+      - { type: COMMAND, command: "stormitemy giveItem anarchicznespodnie %player%", name: "&#00FF45Prezent na Święta", weight: 12 }
+      - { type: COMMAND, command: "stormitemy giveItem anarchicznebuty %player%", name: "&#00FF45Prezent na Święta", weight: 12 }
+      - { type: COMMAND, command: "stormitemy giveItem anarchicznyhelm %player%", name: "&#00FF45Prezent na Święta", weight: 12 }
+      - { type: COMMAND, command: "stormitemy giveItem zaczarowanie 8 %player%", name: "&#00FF45Prezent na Święta", weight: 12 }
+      - { type: COMMAND, command: "stormitemy giveItem piernik 2 %player%", name: "&#00FF45Prezent na Święta", weight: 12 }
+      - { type: COMMAND, command: "stormitemy giveItem sniezynka 2 %player%", name: "&#00FF45Prezent na Święta", weight: 12 }
+  2:
+    name: "<gradient:#9CF7FF:#2EC4E6>Lodowy Prezent</gradient>"
+    price: 700
+    material: PAPER
+    model: 4102
+    model-open: 4112
+    lore:
+      - ""
+      - "&7Mroźna niespodzianka"
+      - "&7skrywająca cenne nagrody!"
+      - ""
+      - "&e➤ &7Postaw na ziemi, aby otworzyć"
+    rewards:
+      # itemy ze stormitemy: /stormitemy giveItem <przedmiot> [ilosc] [gracz]
+      - { type: COMMAND, command: "stormitemy giveItem anarchicznaklata2 %player%", name: "&#00FFF5Prezent na Święta", weight: 8 }
+      - { type: COMMAND, command: "stormitemy giveItem anarchicznebuty2 %player%", name: "&#00FFF5Prezent na Święta", weight: 12 }
+      - { type: COMMAND, command: "stormitemy giveItem anarchicznespodnie2 %player%", name: "&#00FFF5Prezent na Święta", weight: 10 }
+      - { type: COMMAND, command: "stormitemy giveItem anarchicznyhelm2 %player%", name: "&#00FFF5Prezent na Święta", weight: 8 }
+      - { type: COMMAND, command: "stormitemy giveItem watacukrowa 4 %player%", name: "&#00FFF5Prezent na Święta", weight: 12 }
+      - { type: COMMAND, command: "stormitemy giveItem olaf 4 %player%", name: "&#00FFF5Prezent na Święta", weight: 12 }
+      - { type: COMMAND, command: "stormitemy giveItem balonikzhelem 1 %player%", name: "&#00FFF5Prezent na Święta", weight: 12 }
+      - { type: COMMAND, command: "stormitemy giveItem krewwampira 1 %player%", name: "&#00FFF5Prezent na Święta", weight: 12 }
+      - { type: COMMAND, command: "stormitemy giveItem siekieragrincha %player%", name: "&#00FFF5Prezent na Święta", weight: 3 }
+      - { type: COMMAND, command: "stormitemy giveItem kostkarubika 2 %player%", name: "&#00FFF5Prezent na Święta", weight: 12 }
+      - { type: COMMAND, command: "stormitemy giveItem sniezka 4 %player%", name: "&#00FFF5Prezent na Święta", weight: 12 }
+      # kostiumy i zwierzaki (adminlocker, 14 dni)
+      - { type: COMMAND, command: "adminlocker give costume %player% elfik 14d", name: "&a&lKostium Elfik &7(14 dni)", weight: 3, broadcast: true }
+  3:
+    name: "<gradient:#FF8AD8:#FF4FB0>Cukierkowy Prezent</gradient>"
+    price: 1500
+    material: PAPER
+    model: 4103
+    model-open: 4113
+    lore:
+      - ""
+      - "&7Wyjątkowy prezent pełen"
+      - "&7najcenniejszych nagród!"
+      - ""
+      - "&e➤ &7Postaw na ziemi, aby otworzyć"
+    rewards:
+      # itemy ze stormitemy: /stormitemy giveItem <przedmiot> [ilosc] [gracz]
+      - { type: COMMAND, command: "stormitemy giveItem wyrzutniahydroklatki %player%", name: "&#FF00CFPrezent na Święta", weight: 1 }
+      - { type: COMMAND, command: "stormitemy giveItem balonikzhelem 8 %player%", name: "&#FF00CFPrezent na Święta", weight: 6 }
+      - { type: COMMAND, command: "stormitemy giveItem kostkarubika 8 %player%", name: "&#FF00CFPrezent na Święta", weight: 4 }
+      - { type: COMMAND, command: "stormitemy giveItem krewwampira 4 %player%", name: "&#FF00CFPrezent na Święta", weight: 9 }
+      - { type: COMMAND, command: "stormitemy giveItem watacukrowa 16 %player%", name: "&#FF00CFPrezent na Święta", weight: 10 }
+      - { type: COMMAND, command: "firestarsniezynki:sniezkiadmin prezent %player% 3 2", name: "&#FF00CFPrezent na Święta", weight: 1 }
+      - { type: COMMAND, command: "stormitemy giveItem siekieragrincha %player%", name: "&#FF00CFPrezent na Święta", weight: 5 }
+      - { type: COMMAND, command: "stormitemy giveItem piernik 16 %player%", name: "&#FF00CFPrezent na Święta", weight: 6 }
+      - { type: COMMAND, command: "stormitemy giveItem sakiewkadropu %player%", name: "&#FF00CFPrezent na Święta", weight: 5 }
+      # kostiumy i zwierzaki (adminlocker, 14 dni)
+      - { type: COMMAND, command: "adminlocker give costume %player% elfik 14d", name: "&#FF00CFPrezent na Święta", weight: 1.9, broadcast: true }
+      - { type: COMMAND, command: "adminlocker give pet %player% olaf 14d", name: "&#FF00CFPrezent na Święta", weight: 2.5, broadcast: true }
+      - { type: COMMAND, command: "adminlocker give pet %player% balwanek 14d", name: "&#FF00CFPrezent na Święta", weight: 4, broadcast: true }
+      - { type: COMMAND, command: "adminlocker give costume %player% grinch 7d", name: "&#FF00CFPrezent na Święta", weight: 3, broadcast: true }
+      - { type: COMMAND, command: "adminlocker give costume %player% mikolaj 7d", name: "&#FF00CFPrezent na Święta", weight: 6, broadcast: true }
+
+# ------------------------------------------------------------
+#  GUI (skromne, bez szyb; tytuly i nazwy przyciskow malymi kapitalikami)
+# ------------------------------------------------------------
+gui:
+  shop-title: "&#7DE8FFᴘᴏᴍᴏᴄɴɪᴋ ɢʀɪɴᴄʜᴀ"
+  elf-title: "&#9CFF9Cᴇʟꜰ - ᴜʟᴇᴘꜱᴢᴀɴɪᴇ"
+  admin-title: "&#FF9A7Aᴘᴀɴᴇʟ ᴇᴠᴇɴᴛᴜ"
+  drop-title: "&#FF9A7Aᴅʀᴏᴘ ᴘʀᴇᴢᴇɴᴛᴜ %level%"
+  balance-name: "&#7DE8FFᴛᴡᴏᴊᴇ ᴘɪᴇʀɴɪᴋɪ"
+  balance-lore:
+    - ""
+    - "&7Stan konta: &b%balance% ✦"
+    - ""
+    - "&7Zdobywaj je kopiąc kamień i zabijając mobki."
+  # dopisywane pod opisem salda (puste = wylaczone)
+  balance-mined: "&7Wykopane bloki: &f%mined%"
+  shop-lore:
+    - ""
+    - "&7Cena: &b%price% ✦"
+    - "&7Twoje saldo: &f%balance% ✦"
+    - ""
+    - "&fLPM &8» &7kup 1 szt."
+    - "&fPPM &8» &7kup 5 szt."
+    - "&fShift+LPM &8» &7kup 10 szt."
+  afford-yes: "&aStać Cię na: &f%count% szt."
+  afford-no: "&cBrakuje Ci: &f%missing% ✦"
+  info-name: "&#FFE23Cᴊᴀᴋ ᴢᴅᴏʙʏᴄ ᴘɪᴇʀɴɪᴋɪ?"
+  info-lore:
+    - ""
+    - "&7Kop każdy rodzaj kamienia."
+    - "&7Szansa na drop: &b%chance%%"
+    - "&7Złoty piernik: &6x5 &7(rzadko)"
+    - ""
+    - "&7Aktualne TURBO: %turbo%"
+  top-name: "&#FFE23Cʀᴀɴᴋɪɴɢ ᴘɪᴇʀɴɪᴋᴏᴡ"
+  top-lore:
+    - ""
+    - "&7Kliknij, aby zobaczyć TOP 10."
+  elf-link-name: "&#9CFF9Cᴇʟꜰ"
+  elf-link-lore:
+    - ""
+    - "&7Połącz &f%cost% &7prezentów"
+    - "&7w jeden lepszy."
+  elf-header-name: "&#9CFF9Cᴡᴀʀꜱᴢᴛᴀᴛ ᴇʟꜰᴀ"
+  elf-header-lore:
+    - ""
+    - "&7Połącz &f%cost% &7prezentów niższego"
+    - "&7poziomu w jeden wyższy."
+  elf-back-name: "&#FF8A8Aᴡʀᴏᴄ ᴅᴏ ꜱᴋʟᴇᴘᴜ"
+  elf-name: "&#9CFF9Cꜱᴛᴡᴏʀᴢ ᴘʀᴇᴢᴇɴᴛ %level% ᴘᴏᴢɪᴏᴍᴜ"
+  elf-lore:
+    - ""
+    - "&7Aby wytworzyć potrzebujesz:"
+    - "&7Prezent poz. %from% &fx%cost% &8(masz: &f%have%&8)"
+    - ""
+    - "&e➤ &7Kliknij, aby wytworzyć"
+  elf-progress: "&7Postęp: %bar% &f%have%&8/&f%cost%"
+  elf-can: "&7Możesz wytworzyć: &f%can% szt."
+
+# ------------------------------------------------------------
+#  Wiadomosci
+# ------------------------------------------------------------
+messages:
+  prefix: "<gradient:#7DE8FF:#FFFFFF><bold>PIERNIKI</bold></gradient> &8» &7"
+  no-permission: "&cNie masz uprawnień do tej komendy."
+  player-only: "&cTa komenda jest tylko dla graczy."
+  unknown-player: "&cNie znaleziono takiego gracza."
+  invalid-number: "&cPodaj poprawną liczbę."
+  usage: "&cUżycie: &f%usage%"
+  balance: "Masz &b%balance% ✦ &7pierników."
+  balance-other: "Gracz &f%player% &7ma &b%balance% ✦&7 (wykopał &f%mined%&7 bloków)."
+  not-enough: "&cNie stać Cię! Potrzebujesz &b%price% ✦&c, a masz &b%balance% ✦&c."
+  bought: "Kupiono &f%amount%x &7%present% &7za &b%price% ✦&7."
+  elf-ok: "Stworzono %present%&7!"
+  elf-fail: "&cPotrzebujesz &f%cost%x &cprezentu poz. &f%from%&c, a masz &f%have%&c."
+  present-busy: "&cPoczekaj, aż poprzedni prezent zostanie otwarty!"
+  present-bad-place: "&cMusisz postawić prezent na wolnym miejscu!"
+  present-reward: "Z prezentu %tier% &7wylosowałeś: %reward%&7!"
+  present-broadcast: "&f%player% &7otworzył %tier% &7i wylosował: %reward%&7!"
+  present-reveal-title: "<gradient:#55FFFF:#FFFFFF><bold>Wylosowano!</bold></gradient>"
+  mining-actionbar: "&b+%amount% ✦ &7pierników%turbo%"
+  mining-turbo-suffix: " &d(TURBO x%mult%)"
+  mining-golden: "&6&l✦ ZŁOTY PIERNIK! &e+%amount% ✦%turbo%"
+  mining-milestone: "&b&l✦ &fWykopałeś &b%mined% &fbloków! Bonus: &b+%bonus% ✦"
+  turbo-start: "&b✦ &fTURBO PIERNIKÓW &dx%mult% &7włączone na &f%time%&7! Kop kamień i zbieraj więcej!"
+  turbo-stop: "&7TURBO pierników zakończone."
+  turbo-personal: "Otrzymałeś &dTURBO x%mult% &7na &f%time%&7!"
+  turbo-bossbar: "<gradient:#FF55FF:#55FFFF><bold>✦ TURBO PIERNIKÓW x%mult%</bold></gradient> &8- &7pozostało &f%time%"
+  turbo-none: "&7brak"
+  turbo-active: "&dx%mult%"
+  top-header: "&b&l✦ &fRanking pierników &b&l✦"
+  top-line: "&8%pos%. &f%player% &8- &b%balance% ✦"
+  top-empty: "&7Nikt jeszcze nie zdobył pierników."
+  admin-done: "Gracz &f%player% &7ma teraz &b%balance% ✦&7."
+  admin-turbo-global: "Włączono globalne TURBO x%mult% na %time%."
+  admin-turbo-personal: "Włączono TURBO x%mult% dla &f%player% &7na %time%."
+  admin-turbo-stopped: "Wyłączono TURBO."
+  admin-present-given: "Dałeś &f%amount%x &7%present% &7graczowi &f%player%&7."
+  admin-setting: "Ustawiono: &f%what% &7= &f%value%&7."
+  admin-reloaded: "&aPrzeładowano konfigurację."
+  admin-reset: "&7Wyzerowano dane gracza &f%player%&7."
